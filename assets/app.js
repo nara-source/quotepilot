@@ -56,3 +56,17 @@ function initClients(){
  $("clientTable").innerHTML=Object.entries(map).map(([name,c])=>`<tr><td><strong>${name}</strong></td><td>${c.quotes}</td><td>${money(c.value)}</td><td>${c.last}</td></tr>`).join("");
 }
 initBuilder();initDashboard();initPipeline();initClients();
+
+function initReports(){
+ const chart=$("chart");if(!chart)return;
+ const totals=["draft","sent","accepted"].map(status=>({status,value:state.quotes.filter(q=>q.status===status).reduce((a,q)=>a+q.total,0)}));
+ const max=Math.max(1,...totals.map(x=>x.value));
+ chart.innerHTML=totals.map(x=>`<div class="barWrap"><strong>${money(x.value)}</strong><div class="bar" style="height:${Math.max(18,x.value/max*150)}px"></div><div style="text-transform:capitalize">${x.status}</div></div>`).join("");
+}
+function initSettings(){
+ const btn=$("saveSettings");if(!btn)return;
+ const saved=JSON.parse(localStorage.getItem("quotepilot-settings")||"null");
+ if(saved){$("setBusiness").value=saved.business;$("setEmail").value=saved.email;$("setCurrency").value=saved.currency;$("setMargin").value=saved.margin;$("setTax").value=saved.tax}
+ btn.onclick=()=>{localStorage.setItem("quotepilot-settings",JSON.stringify({business:$("setBusiness").value,email:$("setEmail").value,currency:$("setCurrency").value,margin:$("setMargin").value,tax:$("setTax").value}));toast("Settings saved")};
+}
+initReports();initSettings();
