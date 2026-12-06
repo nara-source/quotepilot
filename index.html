@@ -1,220 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QuotePilot — Instant Quotes for Home Service Pros</title>
-<meta name="description" content="Create accurate, professional service quotes in minutes. Built for cleaning, plumbing, painting and handyman businesses.">
-<style>
-:root{--navy:#0b1f3a;--blue:#155eef;--orange:#ff7a1a;--ink:#13233d;--muted:#61708a;--line:#dbe4f0;--bg:#f4f7fb;--card:#fff;--green:#0b9b6c;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.wrap{max-width:1180px;margin:auto;padding:0 20px}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.04em}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),#00a3ff);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px rgba(21,94,239,.28)}
-.links{display:flex;gap:24px;color:var(--muted);font-weight:650;font-size:14px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(255,122,26,.25)}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eaf1ff;color:var(--blue);box-shadow:none}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.hero{background:radial-gradient(900px 480px at 85% -10%,#1d6fff55,transparent),linear-gradient(135deg,#08182f,#0d2b52 58%,#123d73);color:#fff;overflow:hidden}
-.heroGrid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:72px 0 64px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff18;border:1px solid #ffffff2b;padding:7px 11px;border-radius:999px;font-size:13px;font-weight:750}
-h1{font-size:clamp(42px,6vw,72px);line-height:.96;letter-spacing:-.055em;margin:22px 0 18px}h1 span{color:#ffb26b}.lead{font-size:19px;line-height:1.65;color:#d7e5f7;max-width:620px}
-.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.proof{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:#c9daf2;font-size:14px}.proof b{display:block;color:#fff;font-size:22px}
-.preview{background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 30px 80px #0008;transform:rotate(1deg)}
-.previewTop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.pill{background:#e8f7f1;color:var(--green);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:850}
-.line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);color:var(--muted)}.line b{color:var(--ink)}.total{display:flex;justify-content:space-between;align-items:end;padding-top:16px}.total strong{font-size:36px;letter-spacing:-.04em}
-section{padding:72px 0}.sectionHead{max-width:720px;margin-bottom:30px}h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.045em;line-height:1.05;margin:0 0 12px}.sectionHead p{color:var(--muted);font-size:17px;line-height:1.65}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.icon{width:46px;height:46px;border-radius:13px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;margin-bottom:16px}.feature h3{margin:0 0 8px}.feature p{margin:0;color:var(--muted);line-height:1.6}
-.appShell{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 70px rgba(11,31,58,.10);overflow:hidden}
-.appHead{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.appHead h3{margin:0;font-size:24px;letter-spacing:-.03em}.appHead p{margin:4px 0 0;color:var(--muted)}
-.appGrid{display:grid;grid-template-columns:1.05fr .95fr}.form{padding:24px;border-right:1px solid var(--line)}.result{padding:24px;background:#f8fbff}
-label{display:block;font-size:13px;font-weight:800;margin:0 0 7px;color:#34445e}.field{margin-bottom:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-input,select,textarea{width:100%;border:1px solid #cbd8ea;border-radius:12px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px #155eef1c}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.service{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px;cursor:pointer;font-weight:800;color:var(--muted)}.service.active{border-color:var(--blue);background:#eaf1ff;color:var(--blue)}
-.rangeRow{display:grid;grid-template-columns:1fr 76px;gap:12px;align-items:center}input[type=range]{padding:0;accent-color:var(--orange)}
-.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.pack{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;cursor:pointer}.pack.active{border-color:var(--orange);box-shadow:0 0 0 4px #ff7a1a1c}.pack small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.pack strong{display:block;font-size:25px;margin:6px 0}.pack p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.breakdown{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.saved{margin-top:22px}.quoteRow{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}.quoteRow small{color:var(--muted)}.status{font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px;background:#eaf1ff;color:var(--blue);text-transform:uppercase}
-.pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px}.priceCard{background:var(--navy);color:#fff;border-radius:24px;padding:30px}.priceCard .amount{font-size:58px;font-weight:950;letter-spacing:-.05em}.priceCard li{margin:10px 0;color:#d7e5f7}.plainCard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}.plainCard li{margin:10px 0;color:var(--muted)}
-footer{background:#08182f;color:#b9cbe2;padding:42px 0}footer a{text-decoration:underline}.legal{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;font-size:14px;line-height:1.65}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:13px 18px;border-radius:12px;font-weight:750;transition:.25s;z-index:50}.toast.show{transform:translate(-50%,0)}
-@media(max-width:900px){.links{display:none}.heroGrid,.appGrid,.pricing,.legal{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--line)}.grid3{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.packages{grid-template-columns:1fr}.heroGrid{padding:48px 0}.preview{transform:none}}
-@media print{body>*{display:none}.printArea{display:block!important}}
-.printArea{display:none;padding:40px;font-family:Arial}.printArea table{width:100%;border-collapse:collapse}.printArea td,.printArea th{border-bottom:1px solid #ddd;padding:10px;text-align:left}
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap nav">
-<a class="logo" href="#top"><span class="mark">Q</span>QuotePilot</a>
-<nav class="links"><a href="#features">Features</a><a href="#demo">Live demo</a><a href="#pricing">Pricing</a><a href="#privacy">Privacy</a></nav>
-<a class="btn" href="#demo">Create a quote</a>
-</div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instant Quotes for Home Service Pros — QuotePilot</title><meta name="description" content="Professional quote builder for home service businesses.">
+<link rel="stylesheet" href="assets/app.css"></head><body>
+<header class="top"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">Q</span>QuotePilot</a>
+<nav class="links"><a class="active" href="index.html">Home</a><a class="" href="dashboard.html">Dashboard</a><a class="" href="builder.html">Quote Builder</a><a class="" href="pipeline.html">Pipeline</a><a class="" href="clients.html">Clients</a><a class="" href="pricing.html">Pricing</a></nav><a class="btn" href="builder.html">New quote</a></div></header>
 
-<main id="top">
-<div class="hero"><div class="wrap heroGrid">
-<div>
-<div class="eyebrow">For cleaning, plumbing, painting & handyman pros</div>
+<main><div class="hero"><div class="wrap heroGrid"><div>
+<div class="eyebrow">Cleaning · Painting · Plumbing · Handyman</div>
 <h1>Send a professional quote before your competitor <span>replies.</span></h1>
-<p class="lead">QuotePilot turns job size, condition, travel and materials into a clear Good / Better / Best estimate in minutes — no spreadsheets, no guessing, no underpriced work.</p>
-<div class="heroActions"><a class="btn" href="#demo">Try the live demo</a><a class="btn secondary" href="#pricing">See pricing</a></div>
-<div class="proof"><div><b>3 min</b>average quote</div><div><b>3 packages</b>on every estimate</div><div><b>$9</b>one-time license</div></div>
-</div>
-<div class="preview" aria-label="Quote preview">
-<div class="previewTop"><div><strong>Kitchen repaint</strong><div style="color:var(--muted);font-size:13px">Prepared for Sarah Mitchell</div></div><span class="pill">Ready to send</span></div>
-<div class="line"><span>Labor · 14 hours</span><b>$630</b></div>
-<div class="line"><span>Paint & materials</span><b>$184</b></div>
-<div class="line"><span>Travel & setup</span><b>$45</b></div>
-<div class="line"><span>Margin & tax</span><b>$171</b></div>
-<div class="total"><span style="color:var(--muted)">Better package</span><strong>$1,030</strong></div>
-</div>
-</div></div>
-
-<section id="features"><div class="wrap">
-<div class="sectionHead"><h2>Built for the way service businesses actually quote.</h2><p>Every estimate shows its working. Adjust the job, protect your margin, and give customers a choice instead of a single take-it-or-leave-it number.</p></div>
+<p class="lead">QuotePilot turns job size, condition, travel and materials into a clear Good / Better / Best estimate in minutes.</p>
+<div class="actions"><a class="btn" href="builder.html">Create a quote</a><a class="btn secondary" href="dashboard.html">Open dashboard</a></div>
+<div class="proof"><div><b>3 min</b>average quote</div><div><b>3 packages</b>every estimate</div><div><b>$9</b>one-time license</div></div></div>
+<div class="card preview"><strong>Kitchen repaint</strong><div style="color:var(--muted)">Prepared for Sarah Mitchell</div>
+<div class="line"><span>Labor</span><b>$630</b></div><div class="line"><span>Materials</span><b>$184</b></div>
+<div class="line"><span>Travel & setup</span><b>$45</b></div><div class="line"><span>Margin & tax</span><b>$171</b></div>
+<div class="total"><span>Better package</span><strong>$1,030</strong></div></div></div></div>
+<section><div class="wrap"><h2>One product. Separate workspaces.</h2><p class="sub">Dashboard, quote builder, pipeline and clients each have their own page, so your team always knows where the work lives.</p>
 <div class="grid3">
-<article class="feature"><div class="icon">◈</div><h3>Smart job calculator</h3><p>Service type, size, rooms, condition and travel distance feed one transparent calculation.</p></article>
-<article class="feature"><div class="icon">▦</div><h3>Good / Better / Best</h3><p>Three packages are generated automatically so customers can choose scope, not negotiate your rate.</p></article>
-<article class="feature"><div class="icon">✓</div><h3>Saved quote pipeline</h3><p>Keep drafts, sent quotes and accepted jobs in one place, ready to print or follow up.</p></article>
-</div>
-</div></section>
-
-<section id="demo" style="padding-top:10px"><div class="wrap">
-<div class="sectionHead"><h2>Live demo. Change the job, watch the quote move.</h2><p>This is the working product, not a screenshot. Your saved quotes stay in this browser.</p></div>
-<div class="appShell">
-<div class="appHead"><div><h3>New quote</h3><p>Choose a service and describe the job.</p></div><button class="btn ghost" id="resetBtn" type="button">Reset demo</button></div>
-<div class="appGrid">
-<form class="form" id="quoteForm">
-<div class="services" id="services"></div>
-<div class="two">
-<div class="field"><label for="customer">Customer name</label><input id="customer" value="Sarah Mitchell" required></div>
-<div class="field"><label for="jobTitle">Job title</label><input id="jobTitle" value="Kitchen repaint" required></div>
-</div>
-<div class="two">
-<div class="field"><label for="size">Job size (sq ft)</label><input id="size" type="number" min="10" value="420"></div>
-<div class="field"><label for="rooms">Rooms / units</label><input id="rooms" type="number" min="1" value="1"></div>
-</div>
-<div class="field"><label for="condition">Job condition</label><div class="rangeRow"><input id="condition" type="range" min="1" max="5" value="3"><output id="conditionOut">Standard</output></div></div>
-<div class="two">
-<div class="field"><label for="travel">Travel distance (miles)</label><input id="travel" type="number" min="0" value="12"></div>
-<div class="field"><label for="discount">Discount (%)</label><input id="discount" type="number" min="0" max="50" value="0"></div>
-</div>
-<div class="field"><label for="notes">Notes for customer</label><textarea id="notes" rows="3">Includes surface preparation, two finish coats and full cleanup.</textarea></div>
-<div class="two">
-<div class="field"><label for="business">Your business</label><input id="business" value="BrightWorks Home Services"></div>
-<div class="field"><label for="currency">Currency</label><select id="currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="AUD">AUD $</option></select></div>
-</div>
-</form>
-<div class="result">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><strong id="resultTitle">Kitchen repaint</strong><div id="resultCustomer" style="color:var(--muted);font-size:14px">Prepared for Sarah Mitchell</div></div><span class="status" id="quoteStatus">Draft</span></div>
-<div class="packages" id="packages"></div>
-<div class="breakdown" id="breakdown"></div>
-<div class="actions">
-<button class="btn" id="saveBtn" type="button">Save quote</button>
-<button class="btn secondary" id="acceptBtn" type="button">Mark accepted</button>
-<button class="btn ghost" id="printBtn" type="button">Print quote</button>
-</div>
-<div class="saved"><strong>Saved quotes</strong><div id="savedList"></div></div>
-</div>
-</div>
-</div>
-</div></section>
-
-<section id="pricing"><div class="wrap">
-<div class="sectionHead"><h2>Simple pricing. Own it once.</h2><p>No monthly subscription for the core quote builder.</p></div>
-<div class="pricing">
-<div class="priceCard"><div style="font-weight:850;color:#ffb26b">QUOTEPILOT LICENSE</div><div class="amount">$9</div><p>One-time payment. No subscription.</p><ul><li>Unlimited quotes</li><li>Good / Better / Best packages</li><li>Saved quote pipeline</li><li>Print-ready estimates</li><li>Business name and currency settings</li></ul><a class="btn" href="mailto:sakurabeatmedia@gmail.com?subject=QuotePilot%20license">Get QuotePilot</a></div>
-<div class="plainCard"><h3 style="margin-top:0">Who it is for</h3><ul><li>Cleaning companies quoting homes and offices</li><li>Painters estimating rooms and surface condition</li><li>Plumbers and handymen pricing call-outs</li><li>Agencies white-labeling a niche service tool</li></ul><p style="color:var(--muted);line-height:1.65">The complete project, including source code and setup documentation, is available for acquisition. Contact <a href="mailto:sakurabeatmedia@gmail.com" style="text-decoration:underline">sakurabeatmedia@gmail.com</a>.</p></div>
-</div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-<strong style="color:#fff;font-size:20px">QuotePilot</strong>
-<div>Professional quotes for home service businesses.</div>
-<div class="legal">
-<div id="privacy"><strong style="color:#fff">Privacy Policy</strong><p>QuotePilot stores demo quotes in your own browser. We do not collect, sell or share your customer data. Payments, when enabled, are processed by Creem as merchant of record under its own privacy policy. Contact sakurabeatmedia@gmail.com.</p></div>
-<div id="terms"><strong style="color:#fff">Terms of Service</strong><p>By purchasing QuotePilot you receive a license to use the software for your own business. Estimates are planning tools; final pricing remains your responsibility. The software is provided as-is. Support: sakurabeatmedia@gmail.com, replies within 3 business days.</p></div>
-</div>
-</div></footer>
-
-<div class="toast" id="toast"></div>
-<div class="printArea" id="printArea"></div>
-
-<script>
-"use strict";
-const SERVICES={
- painting:{label:"Painting",rate:2.15,material:.44,hours:.033,unit:"sq ft"},
- cleaning:{label:"Cleaning",rate:.32,material:.05,hours:.006,unit:"sq ft"},
- plumbing:{label:"Plumbing",rate:145,material:62,hours:1.6,unit:"job"},
- handyman:{label:"Handyman",rate:58,material:24,hours:1.1,unit:"task"}
-};
-const PACKAGES=[
- {id:"good",name:"Good",mult:.86,text:"Essential scope, standard finish."},
- {id:"better",name:"Better",mult:1,text:"Recommended scope and finish."},
- {id:"best",name:"Best",mult:1.24,text:"Premium materials and priority scheduling."}
-];
-let state=JSON.parse(localStorage.getItem("quotepilot")||"null")||{service:"painting",pack:"better",quotes:[
- {id:1,customer:"James Carter",title:"Deep clean — 3 bed home",total:286,status:"sent"},
- {id:2,customer:"Priya Shah",title:"Bathroom leak repair",total:412,status:"accepted"}
-]};
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:$("currency").value,maximumFractionDigits:0}).format(n);
-function saveState(){localStorage.setItem("quotepilot",JSON.stringify(state))}
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
-function renderServices(){
- $("services").innerHTML=Object.entries(SERVICES).map(([id,s])=>`<button type="button" class="service ${state.service===id?"active":""}" data-service="${id}">${s.label}</button>`).join("");
- document.querySelectorAll("[data-service]").forEach(b=>b.onclick=()=>{state.service=b.dataset.service;saveState();render()});
-}
-function calculate(){
- const s=SERVICES[state.service],size=Math.max(1,+$("size").value||1),rooms=Math.max(1,+$("rooms").value||1);
- const condition=+$("condition").value,travel=Math.max(0,+$("travel").value||0),discount=Math.min(50,Math.max(0,+$("discount").value||0));
- const conditionMult=[.88,.94,1,1.14,1.32][condition-1];
- const baseUnits=(state.service==="painting"||state.service==="cleaning")?size:rooms;
- const labor=baseUnits*s.rate*conditionMult;
- const materials=baseUnits*s.material*(state.service==="painting"?conditionMult:1);
- const travelCost=25+travel*1.65;
- const subtotal=labor+materials+travelCost;
- const margin=subtotal*.18,tax=(subtotal+margin)*.07;
- const gross=subtotal+margin+tax;
- const discountValue=gross*discount/100;
- return {labor,materials,travelCost,margin,tax,discountValue,total:gross-discountValue,hours:baseUnits*s.hours*conditionMult};
-}
-function render(){
- renderServices();
- const labels=["Light","Easy","Standard","Heavy","Difficult"];
- $("conditionOut").textContent=labels[+$("condition").value-1];
- $("resultTitle").textContent=$("jobTitle").value||"Untitled job";
- $("resultCustomer").textContent="Prepared for "+($("customer").value||"Customer");
- const c=calculate(),selected=PACKAGES.find(p=>p.id===state.pack);
- $("packages").innerHTML=PACKAGES.map(p=>`<div class="pack ${state.pack===p.id?"active":""}" data-pack="${p.id}"><small>${p.name}</small><strong>${money(c.total*p.mult)}</strong><p>${p.text}</p></div>`).join("");
- document.querySelectorAll("[data-pack]").forEach(el=>el.onclick=()=>{state.pack=el.dataset.pack;saveState();render()});
- const m=selected.mult;
- $("breakdown").innerHTML=[
-  ["Labor · "+c.hours.toFixed(1)+" hours",c.labor*m],
-  ["Materials",c.materials*m],
-  ["Travel & setup",c.travelCost],
-  ["Margin",c.margin*m],
-  ["Tax",c.tax*m],
-  ["Discount",-c.discountValue*m]
- ].map(([k,v])=>`<div class="line"><span>${k}</span><b>${v<0?"−":""}${money(Math.abs(v))}</b></div>`).join("")+
- `<div class="total"><span style="color:var(--muted)">${selected.name} total</span><strong>${money(c.total*m)}</strong></div>`;
- $("savedList").innerHTML=state.quotes.length?state.quotes.map(q=>`<div class="quoteRow"><div><strong>${q.title}</strong><br><small>${q.customer}</small></div><div style="text-align:right"><strong>${money(q.total)}</strong><br><span class="status">${q.status}</span></div></div>`).join(""):'<p style="color:var(--muted)">No saved quotes yet.</p>';
-}
-["customer","jobTitle","size","rooms","condition","travel","discount","currency"].forEach(id=>$(id).addEventListener("input",render));
-$("saveBtn").onclick=()=>{
- const c=calculate(),p=PACKAGES.find(x=>x.id===state.pack);
- state.quotes.unshift({id:Date.now(),customer:$("customer").value,title:$("jobTitle").value,total:Math.round(c.total*p.mult),status:"draft"});
- saveState();render();toast("Quote saved");
-};
-$("acceptBtn").onclick=()=>{
- if(!state.quotes.length){toast("Save the quote first");return}
- state.quotes[0].status="accepted";$("quoteStatus").textContent="Accepted";saveState();render();toast("Quote marked accepted");
-};
-$("printBtn").onclick=()=>{
- const c=calculate(),p=PACKAGES.find(x=>x.id===state.pack);
- $("printArea").innerHTML=`<h1>${$("business").value}</h1><h2>${$("jobTitle").value}</h2><p>Prepared for ${$("customer").value}</p><table><tr><th>Package</th><th>Total</th></tr><tr><td>${p.name}</td><td>${money(c.total*p.mult)}</td></tr></table><p>${$("notes").value}</p>`;
- window.print();
-};
-$("resetBtn").onclick=()=>{localStorage.removeItem("quotepilot");location.reload()};
-render();
-</script>
-</body>
-</html>
+<article class="card"><h3>Quote Builder</h3><p class="sub">Calculate labor, materials, travel, margin, tax and discount with a transparent breakdown.</p><a class="btn secondary" href="builder.html">Build a quote</a></article>
+<article class="card"><h3>Pipeline</h3><p class="sub">Move every quote from draft to sent to accepted without losing track of follow-ups.</p><a class="btn secondary" href="pipeline.html">View pipeline</a></article>
+<article class="card"><h3>Clients</h3><p class="sub">See quote history and total value for every customer in one clean directory.</p><a class="btn secondary" href="clients.html">View clients</a></article>
+</div></div></section></main>
+<footer><div class="wrap"><strong style="color:#fff">QuotePilot</strong><div>Professional quotes for home service businesses.</div>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · Support: sakurabeatmedia@gmail.com</p></div></footer>
+<div class="toast" id="toast"></div><script src="assets/app.js"></script></body></html>

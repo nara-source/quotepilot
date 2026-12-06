@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Builder — QuotePilot</title><meta name="description" content="Professional quote builder for home service businesses.">
+<link rel="stylesheet" href="assets/app.css"></head><body>
+<header class="top"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">Q</span>QuotePilot</a>
+<nav class="links"><a class="" href="index.html">Home</a><a class="" href="dashboard.html">Dashboard</a><a class="active" href="builder.html">Quote Builder</a><a class="" href="pipeline.html">Pipeline</a><a class="" href="clients.html">Clients</a><a class="" href="pricing.html">Pricing</a></nav><a class="btn" href="builder.html">New quote</a></div></header>
+
+<main class="wrap"><div class="pageHead"><h1>Quote Builder</h1><p class="sub">Describe the job. QuotePilot calculates the price and packages.</p></div>
+<div class="appGrid"><form class="form"><div class="services" id="services"></div>
+<div class="two"><div class="field"><label>Customer name</label><input id="customer" value="Sarah Mitchell"></div>
+<div class="field"><label>Job title</label><input id="jobTitle" value="Kitchen repaint"></div></div>
+<div class="two"><div class="field"><label>Job size (sq ft)</label><input id="size" type="number" value="420"></div>
+<div class="field"><label>Rooms / units</label><input id="rooms" type="number" value="1"></div></div>
+<div class="field"><label>Job condition</label><input id="condition" type="range" min="1" max="5" value="3"><output id="conditionOut">Standard</output></div>
+<div class="two"><div class="field"><label>Travel distance (miles)</label><input id="travel" type="number" value="12"></div>
+<div class="field"><label>Discount (%)</label><input id="discount" type="number" value="0"></div></div>
+<div class="field"><label>Notes</label><textarea id="notes" rows="3">Includes preparation, two finish coats and full cleanup.</textarea></div>
+<div class="two"><div class="field"><label>Business</label><input id="business" value="BrightWorks Home Services"></div>
+<div class="field"><label>Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div></div></form>
+<div class="result"><strong id="resultTitle"></strong><div id="resultCustomer" style="color:var(--muted)"></div>
+<div class="packages" id="packages"></div><div id="breakdown"></div>
+<div class="actions"><button class="btn" id="saveBtn" type="button">Save quote</button>
+<a class="btn secondary" href="pipeline.html">View pipeline</a><button class="btn ghost" id="printBtn" type="button">Print</button></div>
+</div></div></main>
+<footer><div class="wrap"><strong style="color:#fff">QuotePilot</strong><div>Professional quotes for home service businesses.</div>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · Support: sakurabeatmedia@gmail.com</p></div></footer>
+<div class="toast" id="toast"></div><script src="assets/app.js"></script></body></html>
